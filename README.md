@@ -1,6 +1,6 @@
 # FVBT
 
-**简体中文** | [English](./README.en.md)
+**简体中文**
 
 [![CI](https://github.com/GooHvLiu/FVBT/actions/workflows/ci.yml/badge.svg)](https://github.com/GooHvLiu/FVBT/actions/workflows/ci.yml)
 ![version](https://img.shields.io/badge/version-1.0.0-0f766e)
@@ -14,7 +14,7 @@ FVBT 只做「内容型站点」的底座，开箱即用，不塞业务脚手架
 
 - 版本：**1.0.0**
 - 许可证：**MIT**
-- 文档语言：中文 / English（`README.en.md`）
+- 文档语言：中文
 
 ## 界面预览
 
@@ -389,7 +389,7 @@ Workers 构建环境里配置：
 
 ```text
 NODE_VERSION=22.15.0
-VITE_SITE_URL=shturl.cc/zpo32fcwZyhJL
+VITE_SITE_URL=https://your-domain.com
 VITE_BASE_PATH=/
 VITE_USE_MOCK=true
 ```
