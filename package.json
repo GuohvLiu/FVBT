@@ -5,14 +5,14 @@
   "type": "module",
   "private": true,
   "license": "MIT",
-  "author": "GooHvLiu",
+  "author": "GuohvLiu",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooHvLiu/FVBT.git"
+    "url": "git+https://github.com/GuohvLiu/FVBT.git"
   },
-  "homepage": "https://github.com/GooHvLiu/FVBT#readme",
+  "homepage": "https://github.com/GuohvLiu/FVBT#readme",
   "bugs": {
-    "url": "https://github.com/GooHvLiu/FVBT/issues"
+    "url": "https://github.com/GuohvLiu/FVBT/issues"
   },
   "engines": {
     "node": ">=22.12.0",
