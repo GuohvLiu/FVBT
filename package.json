@@ -15,7 +15,7 @@
     "url": "https://github.com/GooHvLiu/FVBT/issues"
   },
   "engines": {
-    "node": ">=20.19.0",
+    "node": ">=22.12.0",
     "npm": ">=10.0.0"
   },
   "keywords": [

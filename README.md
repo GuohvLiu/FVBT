@@ -8,7 +8,6 @@
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6)
 
-
 一个可以直接开工的前端基座模板：**Vue 3 + TypeScript + Element Plus + Vite**，内置中英双语、亮暗主题令牌、语言前缀路由、极薄请求层与完整的工程规范链。
 
 FVBT 只做「内容型站点」的底座，开箱即用，不塞业务脚手架；需要权限、动态菜单、工作流这类后台能力时，请使用 V3TM，两边不重复建设。
@@ -91,7 +90,7 @@ RBAC、动态菜单、微前端、表单引擎、多皮肤系统、GraphQL、状
 
 ## 4. 环境要求
 
-- Node.js **>= 20.19.0**（推荐 22，仓库内有 `.nvmrc`）
+- Node.js **>= 22.12.0**（推荐 22，仓库内有 `.nvmrc`）
 - npm **>= 10**
 - 不需要全局安装任何 CLI
 
@@ -179,7 +178,8 @@ FVBT
 │  └─ main.ts                   # 应用入口：路由、i18n、主题、样式顺序
 ├─ .env / .env.development / .env.staging / .env.pages / .env.production
 ├─ .github/workflows/           # ci.yml（质量门）与 pages.yml（Pages 发布）
-├─ netlify.toml                 # Netlify 构建、重定向与缓存头
+├─ wrangler.jsonc           # Cloudflare Workers 静态资源配置
+├─ netlify.toml
 ├─ index.html                   # 首帧主题脚本
 ├─ vite.config.ts               # 插件、别名、base 路径、SSG 选项
 └─ tsconfig.json / tsconfig.app.json / tsconfig.node.json
@@ -376,9 +376,29 @@ publish = "dist"
 
 在 Netlify 上「Import an existing project」选择仓库后，构建设置会被自动读取；只需在站点设置里补环境变量（`VITE_SITE_URL` 等）。未命中路径由 `/*` → `/404.html` 兜底，静态资源带一年期 immutable 缓存头。
 
+### Cloudflare Workers
+
+仓库根目录的 `wrangler.jsonc` 把 `dist` 作为 Workers 静态资源发布，不挂自定义 Worker：
+
+- 构建命令：`npm run build`
+- 部署命令：`npx wrangler deploy`
+- 产物目录：`dist`
+- 未命中路径：`404-page`，回落到 `404.html`
+
+Workers 构建环境里配置：
+
+```text
+NODE_VERSION=22.15.0
+VITE_SITE_URL=shturl.cc/zpo32fcwZyhJL
+VITE_BASE_PATH=/
+VITE_USE_MOCK=true
+```
+
+站点挂在域名根路径，不要用 `npm run build:pages`，也不要把 `VITE_BASE_PATH` 设成 `/FVBT/`。
+
 ### 其他静态托管
 
-产物是纯静态文件，Nginx、Cloudflare Pages、Vercel 都能托管；挂在子路径（如 `/site/`）时，把 `VITE_BASE_PATH` 设成对应前缀再构建，并把未知路径回落到 `404.html`。
+产物是纯静态文件，Nginx、Cloudflare Workers、Cloudflare Pages、Vercel 都能托管；挂在子路径（如 `/site/`）时，把 `VITE_BASE_PATH` 设成对应前缀再构建，并把未知路径回落到 `404.html`。
 
 ---
 
